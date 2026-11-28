@@ -1,0 +1,17 @@
+
+; Name: omar mahmoud youssef
+; Student ID: 2025003652
+; Section: 6
+; Question: Q1 - 8-Bit Addition with Carry
+
+
+
+        LDA 2500H       ; A = first number
+        MOV B, A        ; B = first number
+        LDA 2501H       ; A = second number
+        ADD B           ; A = A + B, carry flag is set if overflow
+        STA 2502H       ; store the 8-bit sum
+        MVI A, 00H      ; A = 0 (MVI does not change the carry flag)
+        ACI 00H         ; A = 0 + 0 + CY = carry (00H or 01H)
+        STA 2503H       ; store the carry
+        HLT

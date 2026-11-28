@@ -1,0 +1,30 @@
+
+; Name: omar mahmoud youssef
+; Student ID: 2025003652
+; Section: 6
+
+
+; Question: Q3 - Count Even and Odd Numbers
+
+        LDA 2500H       ; A = N (array length)
+        MOV C, A        ; C = loop counter
+        LXI H, 2501H    ; HL points to the first element
+        MVI D, 00H      ; D = even counter
+        MVI E, 00H      ; E = odd counter
+
+LOOP:   MOV A, M        ; A = current element
+        ANI 01H         ; isolate bit 0 (1 = odd, 0 = even)
+        JNZ ODDNUM      ; if bit 0 is 1, number is odd
+        INR D           ; even count++
+        JMP NEXT
+ODDNUM: INR E           ; odd count++
+NEXT:   INX H           ; point to next element
+        DCR C           ; N--
+        JNZ LOOP        ; repeat until all elements are checked
+
+        MOV A, D
+        STA 2600H       ; store even count
+        MOV A, E
+        STA 2601H       ; store odd count
+        HLT
+
